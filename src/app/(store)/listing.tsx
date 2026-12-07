@@ -43,7 +43,7 @@ const storeBanners = [
     description: "Arma tu combinación favorita cargada de nutrientes.",
   },
   {
-    image: "https://i.imgur.com/4yFLROq.jpeg",
+    image: "/assets/products/causay IX ok.jpg.jpeg",
     alt: "Promociones Semanales",
     badge: "Imperdible",
     title: "Promociones de la Semana",

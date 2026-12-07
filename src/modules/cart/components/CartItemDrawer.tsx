@@ -4,7 +4,7 @@ import type {CartItem} from "../types";
 import type {ComponentProps} from "react";
 
 import {useState, useMemo} from "react";
-import {X} from "lucide-react";
+import {Minus, Plus, X} from "lucide-react";
 
 import {parseCurrency} from "~/currency/utils";
 
@@ -48,6 +48,14 @@ function CartItemDrawer({
     setFormData((_formData) => ({
       ..._formData,
       options: {..._formData.options, [option.category]: [option]},
+    }));
+  }
+
+  function handleQuantityChange(newQuantity: number) {
+    const validQuantity = Math.max(1, newQuantity);
+    setFormData((_formData) => ({
+      ..._formData,
+      quantity: validQuantity,
     }));
   }
 
@@ -146,17 +154,54 @@ function CartItemDrawer({
               <p>Total</p>
               <p>{total}</p>
             </div>
-            <Button
-              className="w-full"
-              size="lg"
-              variant="brand"
-              onClick={() => {
-                onSubmit(formData);
-                setFormData({...item, options: {}});
-              }}
-            >
-              Agregar al pedido
-            </Button>
+
+            <div className="flex items-center gap-3">
+              {/* Selector de cantidad (-, input numérico, +) */}
+              <div className="flex h-11 items-center rounded-md border border-input bg-background">
+                <button
+                  type="button"
+                  aria-label="Restar cantidad"
+                  disabled={formData.quantity <= 1}
+                  onClick={() => handleQuantityChange(formData.quantity - 1)}
+                  className="flex h-full w-10 items-center justify-center text-muted-foreground transition hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <Minus className="h-4 w-4" />
+                </button>
+
+                <input
+                  type="number"
+                  min={1}
+                  aria-label="Cantidad"
+                  value={formData.quantity}
+                  onChange={(e) => {
+                    const val = parseInt(e.target.value, 10);
+                    handleQuantityChange(Number.isNaN(val) ? 1 : val);
+                  }}
+                  className="h-full w-12 border-x border-input bg-transparent text-center text-sm font-semibold focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                />
+
+                <button
+                  type="button"
+                  aria-label="Sumar cantidad"
+                  onClick={() => handleQuantityChange(formData.quantity + 1)}
+                  className="flex h-full w-10 items-center justify-center text-muted-foreground transition hover:bg-muted hover:text-foreground"
+                >
+                  <Plus className="h-4 w-4" />
+                </button>
+              </div>
+
+              <Button
+                className="h-11 flex-1"
+                size="lg"
+                variant="brand"
+                onClick={() => {
+                  onSubmit(formData);
+                  setFormData({...item, options: {}});
+                }}
+              >
+                Agregar al pedido
+              </Button>
+            </div>
           </div>
         </SheetFooter>
       </SheetContent>
