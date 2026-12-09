@@ -55,7 +55,7 @@ async function RootLayout({ children }: { children: React.ReactNode }) {
 
               {/* Sección del perfil centrada */}
               <div className="flex flex-col items-center gap-4 text-center">
-                <div className="-mt-20 rounded-full border-4 border-background bg-background p-1 shadow-md sm:-mt-16">
+                <div className="-mt-20 rounded-full border-2 border-background bg-background shadow-md sm:-mt-16">
                   <Link href="/">
                     <img
                       alt={store.title}
@@ -115,12 +115,11 @@ async function RootLayout({ children }: { children: React.ReactNode }) {
               <CartProvider>{children}</CartProvider>
             </main>
 
-            {/* Footer diferenciado con borde superior y acentos en #87C87A */}
+            {/* Footer diferenciado con borde superior y acentos en #9dd792 */}
             <footer className="mt-14 rounded-t-3xl border-t-4 border-[#87C87A] bg-[#87C87A]/[0.07] px-4 pt-8 pb-8 shadow-sm dark:border-[#87C87A]/70 dark:bg-[#87C87A]/[0.04]">
               {/* Sección de Preguntas Frecuentes desplegables (acordeón exclusivo) */}
               <div className="pb-8">
                 <div className="mb-5 flex flex-col items-center gap-1 sm:items-start">
-                
                   <h2 className="text-center text-xl font-semibold sm:text-left">
                     Preguntas Frecuentes
                   </h2>
