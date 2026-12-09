@@ -1,13 +1,14 @@
+import storeApi from "~/store/api";
 import api from "~/product/api";
 
 import Listing from "./listing";
 
 export default async function StoreLayout({children}: {children: React.ReactNode}) {
-  const products = await api.list();
+  const [store, products] = await Promise.all([storeApi.fetch(), api.list()]);
 
   return (
     <>
-      <Listing products={products} />
+      <Listing menuImage={store.menu} products={products} />
       {children}
     </>
   );

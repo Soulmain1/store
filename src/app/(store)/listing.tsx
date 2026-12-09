@@ -79,7 +79,7 @@ const storeBanners = [
   },
 ];
 
-function Listing({products}: {products: Product[]}) {
+function Listing({products, menuImage}: {products: Product[]; menuImage?: string}) {
   const [query, setQuery] = useState<string>("");
   const [layout, setLayout] = useState<"list" | "grid">(() =>
     (products?.length || 0) > 30 ? "list" : "grid",
@@ -134,6 +134,16 @@ function Listing({products}: {products: Product[]}) {
       <div className="pt-2">
         <Carousel slides={storeBanners} />
       </div>
+
+      {Boolean(menuImage) && (
+        <div className="flex justify-center">
+          <img
+            alt="Menú semanal"
+            className="max-h-[550px] w-auto rounded-2xl border border-[#87C87A]/40 object-contain shadow-sm dark:border-[#87C87A]/25"
+            src={menuImage}
+          />
+        </div>
+      )}
 
       <div
         className="sticky top-0 z-10 flex items-center justify-between gap-4 bg-background py-4"
