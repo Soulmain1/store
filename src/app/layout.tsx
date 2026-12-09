@@ -41,24 +41,25 @@ async function RootLayout({ children }: { children: React.ReactNode }) {
         <ThemeProvider>
           {/* Contenedor principal con ancho normal de PC */}
           <div className="m-auto max-w-7xl rounded-sm">
-            <header className="flex flex-col gap-6 p-4">
+            {/* Header diferenciado con acento #87C87A */}
+            <header className="relative flex flex-col gap-6 rounded-b-3xl border-b-2 border-[#87C87A]/50 bg-gradient-to-b from-[#87C87A]/30 via-[#87C87A]/12 to-transparent p-4 pb-8 shadow-sm">
               {/* Banner superior */}
               <img
                 alt={store.title}
-                className="h-32 w-full rounded-lg object-cover sm:h-64"
+                className="h-32 w-full rounded-2xl object-cover shadow-sm sm:h-64"
                 fetchPriority="high"
                 height={256}
                 src={store.banner}
                 width={1248}
               />
 
-             {/* Sección del perfil centrada */}
+              {/* Sección del perfil centrada */}
               <div className="flex flex-col items-center gap-4 text-center">
-                <div className="-mt-20 rounded-full border-4 border-background bg-background p-1 sm:-mt-16">
+                <div className="-mt-20 rounded-full border-4 border-background bg-background p-1 shadow-md sm:-mt-16">
                   <Link href="/">
                     <img
                       alt={store.title}
-                      className="h-32 w-32 min-w-32 rounded-full object-cover bg-white"
+                      className="h-32 w-32 min-w-32 rounded-full bg-white object-cover"
                       height={128}
                       src="/assets/avatar.png"
                       width={128}
@@ -68,13 +69,13 @@ async function RootLayout({ children }: { children: React.ReactNode }) {
 
                 <div className="flex flex-col gap-1">
                   <Link href="/">
-                    <p className="text-3xl font-bold sm:text-4xl">{store.title}</p>
+                    <p className="text-3xl font-bold tracking-tight sm:text-4xl">{store.title}</p>
                   </Link>
                   <p className="font-medium text-muted-foreground">{store.subtitle}</p>
                 </div>
 
                 {/* Botones de redes y Sobre Nosotros centrados */}
-                <div className="flex flex-wrap items-center justify-center gap-2">
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
                   {Boolean(store.instagram) && (
                     <a
                       aria-label="Instagram"
@@ -82,7 +83,7 @@ async function RootLayout({ children }: { children: React.ReactNode }) {
                       rel="noopener noreferrer"
                       target="_blank"
                     >
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-white transition hover:opacity-90">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-white shadow-xs transition hover:-translate-y-0.5 hover:opacity-90">
                         <InstagramIcon />
                       </div>
                     </a>
@@ -94,7 +95,7 @@ async function RootLayout({ children }: { children: React.ReactNode }) {
                       rel="noopener noreferrer"
                       target="_blank"
                     >
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-white transition hover:opacity-90">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-white shadow-xs transition hover:-translate-y-0.5 hover:opacity-90">
                         <WhatsappIcon />
                       </div>
                     </a>
@@ -102,7 +103,7 @@ async function RootLayout({ children }: { children: React.ReactNode }) {
 
                   <Link
                     href="/nosotros"
-                    className="flex h-10 items-center rounded-full border bg-muted/40 px-4 text-sm font-medium transition hover:bg-muted"
+                    className="flex h-10 items-center rounded-full border border-[#87C87A]/50 bg-background/95 px-4 text-sm font-medium shadow-2xs transition hover:bg-[#87C87A]/15"
                   >
                     Sobre Nosotros
                   </Link>
@@ -110,65 +111,80 @@ async function RootLayout({ children }: { children: React.ReactNode }) {
               </div>
             </header>
 
-            <main className="px-4">
+            <main className="px-4 pt-3">
               <CartProvider>{children}</CartProvider>
             </main>
 
-            <footer className="mt-12 px-4 pb-6">
+            {/* Footer diferenciado con borde superior y acentos en #87C87A */}
+            <footer className="mt-14 rounded-t-3xl border-t-4 border-[#87C87A] bg-[#87C87A]/[0.07] px-4 pt-8 pb-8 shadow-sm">
               {/* Sección de Preguntas Frecuentes desplegables (acordeón exclusivo) */}
-              <div className="border-t pt-6 pb-6">
-                <h2 className="mb-4 text-center text-lg font-semibold sm:text-left">
-                  Preguntas Frecuentes
-                </h2>
+              <div className="pb-8">
+                <div className="mb-5 flex flex-col items-center gap-1 sm:items-start">
+                  <span className="text-xs font-semibold tracking-wider text-[#5aa54d] dark:text-[#87C87A] uppercase">
+                    Info útil
+                  </span>
+                  <h2 className="text-center text-xl font-semibold sm:text-left">
+                    Preguntas Frecuentes
+                  </h2>
+                </div>
+
                 <div className="grid items-start gap-3 sm:grid-cols-2">
                   <details
                     name="faq"
-                    className="group rounded-xl border bg-muted/20 p-4 text-sm transition hover:bg-muted/30"
+                    className="group rounded-2xl border border-border bg-card p-4 text-sm shadow-xs transition hover:border-[#87C87A]"
                   >
                     <summary className="flex cursor-pointer list-none items-center justify-between font-medium">
                       <span>¿Cómo hago mi pedido?</span>
-                      <span className="transition group-open:rotate-180">▾</span>
+                      <span className="text-muted-foreground transition duration-200 group-open:rotate-180">
+                        ▾
+                      </span>
                     </summary>
-                    <p className="mt-2 leading-relaxed text-muted-foreground">
+                    <p className="mt-2.5 leading-relaxed text-muted-foreground">
                       Agregá los platos que quieras al catálogo y tocá finalizar pedido. Se abrirá nuestro WhatsApp automáticamente con el detalle listo para confirmar.
                     </p>
                   </details>
 
                   <details
                     name="faq"
-                    className="group rounded-xl border bg-muted/20 p-4 text-sm transition hover:bg-muted/30"
+                    className="group rounded-2xl border border-border bg-card p-4 text-sm shadow-xs transition hover:border-[#87C87A]"
                   >
                     <summary className="flex cursor-pointer list-none items-center justify-between font-medium">
                       <span>¿Qué medios de pago aceptan?</span>
-                      <span className="transition group-open:rotate-180">▾</span>
+                      <span className="text-muted-foreground transition duration-200 group-open:rotate-180">
+                        ▾
+                      </span>
                     </summary>
-                    <p className="mt-2 leading-relaxed text-muted-foreground">
+                    <p className="mt-2.5 leading-relaxed text-muted-foreground">
                       Aceptamos transferencia bancaria, Mercado Pago y efectivo al recibir tu pedido.
                     </p>
                   </details>
 
                   <details
                     name="faq"
-                    className="group rounded-xl border bg-muted/20 p-4 text-sm transition hover:bg-muted/30"
+                    className="group rounded-2xl border border-border bg-card p-4 text-sm shadow-xs transition hover:border-[#87C87A]"
                   >
                     <summary className="flex cursor-pointer list-none items-center justify-between font-medium">
                       <span>¿Hacen envíos a domicilio?</span>
-                      <span className="transition group-open:rotate-180">▾</span>
+                      <span className="text-muted-foreground transition duration-200 group-open:rotate-180">
+                        ▾
+                      </span>
                     </summary>
-                    <p className="mt-2 leading-relaxed text-muted-foreground">
+                    <p className="mt-2.5 leading-relaxed text-muted-foreground">
                       Sí, realizamos envíos en San Miguel de Tucumán. Coordinamos la franja horaria de entrega apenas confirmás por WhatsApp.
                     </p>
                   </details>
 
                   <details
                     name="faq"
-                    className="group rounded-xl border bg-muted/20 p-4 text-sm transition hover:bg-muted/30"
+                    className="group rounded-2xl border border-border bg-card p-4 text-sm shadow-xs transition hover:border-[#87C87A]"
                   >
                     <summary className="flex cursor-pointer list-none items-center justify-between font-medium">
                       <span>¿Cómo se conservan los platos?</span>
-                      <span className="transition group-open:rotate-180">▾</span>
+                      <span className="text-muted-foreground transition duration-200 group-open:rotate-180">
+                        ▾
+                      </span>
                     </summary>
-                    <p className="mt-2 leading-relaxed text-muted-foreground">
+                    <p className="mt-2.5 leading-relaxed text-muted-foreground">
                       Nuestros productos son 100% naturales y de elaboración propia. Duran hasta 3-4 días en heladera y hasta 3 meses en el freezer.
                     </p>
                   </details>
@@ -176,10 +192,10 @@ async function RootLayout({ children }: { children: React.ReactNode }) {
               </div>
 
               {/* Barra inferior del Footer */}
-              <div className="flex flex-col items-center justify-between gap-4 border-t pt-6 text-sm text-muted-foreground sm:flex-row">
+              <div className="flex flex-col items-center justify-between gap-4 border-t border-[#87C87A]/30 pt-6 text-sm text-muted-foreground sm:flex-row">
                 <p>© 2026 CAUSAY - Comida Saludable. Todos los derechos reservados.</p>
 
-                <div className="flex items-center gap-2 rounded-full border bg-muted/30 px-3 py-1">
+                <div className="flex items-center gap-2 rounded-full border border-[#87C87A]/40 bg-card px-3 py-1 shadow-2xs">
                   <span className="text-xs font-medium">Tema:</span>
                   <ThemeToggle />
                 </div>
