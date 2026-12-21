@@ -28,13 +28,13 @@ function ProductCard({product}: {product: Product}) {
         {product.image ? (
           <img
             alt={product.title}
-            className="aspect-square h-24 w-24 min-w-24 rounded-md bg-muted/50 object-cover sm:h-36 sm:w-36 sm:min-w-36"
+            className="aspect-square h-24 w-24 min-w-24 rounded-md bg-[#F4F8F4] p-1.5 object-contain dark:bg-muted/50 sm:h-36 sm:w-36 sm:min-w-36"
             decoding="async"
             loading="lazy"
             src={product.image}
           />
         ) : (
-          <div className="flex aspect-square h-24 w-24 min-w-24 items-center justify-center rounded-md bg-muted/50 object-cover sm:h-36 sm:w-36 sm:min-w-36">
+          <div className="flex aspect-square h-24 w-24 min-w-24 items-center justify-center rounded-md bg-muted/50 sm:h-36 sm:w-36 sm:min-w-36">
             <ImageOff className="m-auto h-12 w-12 opacity-10 sm:h-16 sm:w-16" />
           </div>
         )}
