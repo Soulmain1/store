@@ -69,129 +69,143 @@ function CartItemDrawer({
       }}
       {...props}
     >
-      <SheetContent className="grid grid-rows-[auto_1fr_auto]" showCloseButton={false}>
-        <SheetHeader>
-          <SheetClose
-            aria-label="Cerrar"
-            className="z-20 -mx-6 ml-auto h-12 w-14 rounded-l-lg border border-border bg-background py-2 pr-4 pl-2 shadow-lg"
-          >
-            <X className="h-8 w-8" />
-          </SheetClose>
-        </SheetHeader>
-
-        <div
-          className={cn("overflow-y-auto", {"-mt-16": item.image})}
-          data-testid="cart-item-drawer"
+      <SheetContent
+        className="flex h-full w-full flex-col gap-0 p-0 sm:max-w-md"
+        showCloseButton={false}
+      >
+        <SheetClose
+          aria-label="Cerrar"
+          className="absolute top-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-border/60 bg-background/90 text-foreground shadow-md backdrop-blur transition hover:bg-background"
         >
-          <div className="flex flex-col gap-8">
-            <div className="flex flex-col gap-2">
-              {Boolean(item.image) && (
-                <img
-                  alt={item.title}
-                  className="h-60 w-full bg-secondary object-contain sm:h-80"
-                  src={item.image}
-                />
-              )}
-              <SheetTitle className="text-2xl font-medium">{item.title}</SheetTitle>
-              <SheetDescription className="text-md whitespace-pre-wrap text-muted-foreground sm:text-lg">
+          <X className="h-4 w-4" />
+        </SheetClose>
+
+        <div className="flex-1 overflow-y-auto" data-testid="cart-item-drawer">
+          {Boolean(item.image) && (
+            <div className="flex h-64 w-full items-center justify-center bg-muted/50 p-4 sm:h-72">
+              <img
+                alt={item.title}
+                className="max-h-full max-w-full rounded-xl object-contain"
+                src={item.image}
+              />
+            </div>
+          )}
+
+          <div className="flex flex-col gap-6 p-5">
+            <SheetHeader className={cn("space-y-1.5 text-left", {"pt-8": !item.image})}>
+              <SheetTitle className="text-2xl font-semibold tracking-tight">
+                {item.title}
+              </SheetTitle>
+              <SheetDescription className="text-sm leading-relaxed whitespace-pre-wrap text-muted-foreground">
                 {item.description}
               </SheetDescription>
-            </div>
-            {Boolean(options.length) && (
-              <div className="flex flex-col gap-8">
-                {options.map((category) => {
-                  return (
-                    <div key={category.title} className="flex w-full flex-col gap-4">
-                      <p className="text-lg font-medium">{category.title}</p>
-                      <RadioGroup
-                        aria-label={category.title}
-                        value={formData.options?.[category.title]?.[0]?.title ?? null}
-                        onValueChange={(value) => {
-                          const option = category.options.find((option) => option.title === value);
+            </SheetHeader>
 
-                          if (option) handleSelectOption(option);
-                        }}
-                      >
-                        <div className="flex flex-col gap-4">
-                          {category.options.map((option) => (
-                            <div key={option.title} className="flex items-center gap-x-3">
+            {Boolean(options.length) && (
+              <div className="flex flex-col gap-6">
+                {options.map((category) => (
+                  <div key={category.title} className="flex w-full flex-col gap-3">
+                    <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                      {category.title}
+                    </p>
+                    <RadioGroup
+                      aria-label={category.title}
+                      value={formData.options?.[category.title]?.[0]?.title ?? null}
+                      onValueChange={(value) => {
+                        const option = category.options.find((option) => option.title === value);
+
+                        if (option) handleSelectOption(option);
+                      }}
+                    >
+                      <div className="flex flex-col gap-2">
+                        {category.options.map((option) => {
+                          const isSelected =
+                            formData.options?.[category.title]?.[0]?.title === option.title;
+
+                          return (
+                            <Label
+                              key={option.title}
+                              className={cn(
+                                "flex w-full cursor-pointer items-center gap-x-3 rounded-xl border px-3.5 py-3 transition",
+                                isSelected
+                                  ? "border-[#87C87A] bg-[#87C87A]/10 text-foreground"
+                                  : "border-border hover:border-[#87C87A]/50 hover:bg-muted/50",
+                              )}
+                              htmlFor={option.title}
+                            >
                               <RadioGroupItem
                                 aria-label={option.title}
                                 id={option.title}
                                 value={option.title}
                               />
-                              <Label className="w-full" htmlFor={option.title}>
-                                <div className="flex w-full items-center justify-between gap-2">
-                                  <p>{option.title}</p>
-                                  {Boolean(option.price) && (
-                                    <div className="flex items-center gap-1">
-                                      <p className="text-muted-foreground">
-                                        {option.price < 0 ? "-" : "+"}
-                                      </p>
-                                      <p className="font-medium">
-                                        {parseCurrency(Math.abs(option.price))}
-                                      </p>
-                                    </div>
-                                  )}
-                                </div>
-                              </Label>
-                            </div>
-                          ))}
-                        </div>
-                      </RadioGroup>
-                    </div>
-                  );
-                })}
+                              <div className="flex w-full items-center justify-between gap-2 text-sm">
+                                <p className={cn(isSelected && "font-medium")}>{option.title}</p>
+                                {Boolean(option.price) && (
+                                  <div className="flex items-center gap-1 tabular-nums">
+                                    <p className="text-muted-foreground">
+                                      {option.price < 0 ? "-" : "+"}
+                                    </p>
+                                    <p className="font-medium">
+                                      {parseCurrency(Math.abs(option.price))}
+                                    </p>
+                                  </div>
+                                )}
+                              </div>
+                            </Label>
+                          );
+                        })}
+                      </div>
+                    </RadioGroup>
+                  </div>
+                ))}
               </div>
             )}
           </div>
         </div>
 
-        <SheetFooter>
-          <div className="flex w-full flex-col gap-4">
-            <hr />
-            <div className="flex items-center justify-between text-lg font-medium">
-              <p>Total</p>
-              <p>{total}</p>
+        <SheetFooter className="border-t bg-background/95 p-4 backdrop-blur sm:flex-col">
+          <div className="flex w-full flex-col gap-3">
+            <div className="flex items-center justify-between">
+              <p className="text-sm text-muted-foreground">Total</p>
+              <p className="text-lg font-bold tabular-nums">{total}</p>
             </div>
 
             <div className="flex items-center gap-3">
-              {/* Selector de cantidad (-, input numérico, +) */}
-              <div className="flex h-11 items-center rounded-md border border-input bg-background">
+              <div className="flex h-11 items-center rounded-xl border border-input bg-muted/40">
                 <button
-                  type="button"
                   aria-label="Restar cantidad"
+                  className="flex h-full w-10 items-center justify-center rounded-l-xl text-muted-foreground transition hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
                   disabled={formData.quantity <= 1}
+                  type="button"
                   onClick={() => handleQuantityChange(formData.quantity - 1)}
-                  className="flex h-full w-10 items-center justify-center text-muted-foreground transition hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
 
                 <input
-                  type="number"
-                  min={1}
                   aria-label="Cantidad"
+                  className="h-full w-11 [appearance:textfield] border-x border-input bg-transparent text-center text-sm font-semibold tabular-nums focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                  min={1}
+                  type="number"
                   value={formData.quantity}
                   onChange={(e) => {
                     const val = parseInt(e.target.value, 10);
                     handleQuantityChange(Number.isNaN(val) ? 1 : val);
                   }}
-                  className="h-full w-12 border-x border-input bg-transparent text-center text-sm font-semibold focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                 />
 
                 <button
-                  type="button"
                   aria-label="Sumar cantidad"
+                  className="flex h-full w-10 items-center justify-center rounded-r-xl text-muted-foreground transition hover:bg-muted hover:text-foreground"
+                  type="button"
                   onClick={() => handleQuantityChange(formData.quantity + 1)}
-                  className="flex h-full w-10 items-center justify-center text-muted-foreground transition hover:bg-muted hover:text-foreground"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
               </div>
 
               <Button
-                className="h-11 flex-1"
+                className="h-11 flex-1 rounded-xl font-semibold"
                 size="lg"
                 variant="brand"
                 onClick={() => {
