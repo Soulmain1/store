@@ -164,7 +164,7 @@ function Listing({
               />
 
               {menuLines.length > 0 && (
-                <ol className="pointer-events-none absolute inset-x-[23%] top-[33%] flex flex-col gap-[0.42rem] text-[clamp(0.82rem,1.4vw,1.05rem)] font-medium leading-[1.35] text-[#3b4a38]">
+                <ol className="pointer-events-none absolute inset-x-[23%] top-[27.5%] flex flex-col gap-[clamp(0.28rem,1.2vw,0.55rem)] text-[clamp(0.78rem,1.25vw,1.02rem)] font-medium leading-[1.32] text-[#3b4a38]">
                   {menuLines.map((item, idx) => (
                     <li key={idx} className="truncate">
                       {item}
