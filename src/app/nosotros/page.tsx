@@ -51,7 +51,7 @@ export default function NosotrosPage() {
         </p>
       </section>
 
-      {/* Historia principal */}
+
       <section className="flex flex-col gap-4 text-base leading-relaxed">
         <p>
           En todo este tiempo soñamos, cambiamos, crecimos y aprendimos que crecer también significa permitirnos cambiar. Nuestros sueños fueron cambiando con el tiempo, y entendimos que a veces soñamos a través de la mirada del otro, imaginando lo que creemos que el otro quiere, sin detenernos a preguntarnos qué queremos realmente nosotros.
@@ -77,7 +77,7 @@ export default function NosotrosPage() {
         </p>
       </section>
 
-      {/* Llamado a la acción */}
+    
       <section className="flex flex-col items-start justify-between gap-4 rounded-lg border bg-muted/30 p-6 sm:flex-row sm:items-center">
         <div>
           <h3 className="font-semibold">Conocé nuestra propuesta</h3>
