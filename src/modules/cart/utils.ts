@@ -3,11 +3,24 @@ import type {Cart, CartItem, Checkout} from "./types";
 import {parseCurrency} from "~/currency/utils";
 
 export function getCartItemPrice(item: CartItem): number {
-  const optionsPrice = item.options
-    ? Object.values(item.options).reduce((price, option) => price + option[0]?.price, 0)
-    : 0;
+  const selectedOptions = item.options
+    ? Object.values(item.options)
+        .map((option) => option?.[0])
+        .filter(Boolean)
+    : [];
 
-  return (optionsPrice + item.price) * item.quantity;
+  const hasSelectedPricedOption = selectedOptions.some(
+    (option) => typeof option?.price === "number" && option.price > 0,
+  );
+
+  const optionsPrice = selectedOptions.reduce(
+    (price, option) => price + (Number(option?.price) || 0),
+    0,
+  );
+
+  const unitPrice = hasSelectedPricedOption ? optionsPrice : Number(item.price) || 0;
+
+  return unitPrice * item.quantity;
 }
 
 export function getCartTotal(cart: Cart): number {

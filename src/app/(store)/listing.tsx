@@ -149,31 +149,33 @@ function Listing({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="pt-2">
-        <Carousel slides={storeBanners} />
-      </div>
-
-      {Boolean(menuImage) && (
-        <div className="mx-auto grid w-full max-w-4xl grid-cols-1 items-center justify-items-center gap-4 px-4 md:grid-cols-2">
-          <div className="relative aspect-[3/4] w-full max-w-[420px] overflow-hidden rounded-2xl border border-[#87C87A]/40 shadow-sm dark:border-[#87C87A]/25 md:col-span-2">
-            <img
-              alt="Menú semanal"
-              className="h-full w-full object-contain"
-              src={menuImage}
-            />
-
-            {menuLines.length > 0 && (
-              <ol className="pointer-events-none absolute inset-x-[23%] top-[33%] flex flex-col gap-[0.42rem] text-[clamp(0.82rem,1.4vw,1.05rem)] font-medium leading-[1.35] text-[#3b4a38]">
-                {menuLines.map((item, idx) => (
-                  <li key={idx} className="truncate">
-                    {item}
-                  </li>
-                ))}
-              </ol>
-            )}
-          </div>
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-6 px-4 pt-2 md:grid-cols-2">
+        <div className="w-full">
+          <Carousel slides={storeBanners} />
         </div>
-      )}
+
+        {Boolean(menuImage) && (
+          <div className="flex w-full justify-center">
+            <div className="relative w-full max-w-[420px] overflow-hidden rounded-2xl border border-[#87C87A]/40 bg-[#F7F6F0] shadow-sm dark:border-[#87C87A]/25">
+              <img
+                alt="Menú semanal"
+                className="h-auto w-full object-contain"
+                src={menuImage}
+              />
+
+              {menuLines.length > 0 && (
+                <ol className="pointer-events-none absolute inset-x-[23%] top-[33%] flex flex-col gap-[0.42rem] text-[clamp(0.82rem,1.4vw,1.05rem)] font-medium leading-[1.35] text-[#3b4a38]">
+                  {menuLines.map((item, idx) => (
+                    <li key={idx} className="truncate">
+                      {item}
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
 
       <div
         className="sticky top-0 z-10 flex items-center justify-between gap-4 bg-background py-4"

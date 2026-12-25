@@ -141,14 +141,9 @@ function CartItemDrawer({
                               <div className="flex w-full items-center justify-between gap-2 text-sm">
                                 <p className={cn(isSelected && "font-medium")}>{option.title}</p>
                                 {Boolean(option.price) && (
-                                  <div className="flex items-center gap-1 tabular-nums">
-                                    <p className="text-muted-foreground">
-                                      {option.price < 0 ? "-" : "+"}
-                                    </p>
-                                    <p className="font-medium">
-                                      {parseCurrency(Math.abs(option.price))}
-                                    </p>
-                                  </div>
+                                  <p className="font-medium tabular-nums">
+                                    {parseCurrency(Math.abs(option.price))}
+                                  </p>
                                 )}
                               </div>
                             </Label>
