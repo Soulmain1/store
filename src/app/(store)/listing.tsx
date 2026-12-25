@@ -79,12 +79,30 @@ const storeBanners = [
   },
 ];
 
-function Listing({products, menuImage}: {products: Product[]; menuImage?: string}) {
+function Listing({
+  products,
+  menuImage,
+  menuItems,
+}: {
+  products: Product[];
+  menuImage?: string;
+  menuItems?: string;
+}) {
   const [query, setQuery] = useState<string>("");
   const [layout, setLayout] = useState<"list" | "grid">(() =>
     (products?.length || 0) > 30 ? "list" : "grid",
   );
   const [selectedCategory, setSelectedCategory] = useState<Product["category"] | null>(null);
+
+  const menuLines = useMemo(
+    () =>
+      (menuItems || "")
+        .split("|")
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .slice(0, 5),
+    [menuItems],
+  );
 
   const categories = useMemo<[Product["category"], Product[]][]>(() => {
     let draft = products || [];
@@ -136,12 +154,24 @@ function Listing({products, menuImage}: {products: Product[]; menuImage?: string
       </div>
 
       {Boolean(menuImage) && (
-        <div className="flex justify-center">
-          <img
-            alt="Menú semanal"
-            className="max-h-[550px] w-auto rounded-2xl border border-[#87C87A]/40 object-contain shadow-sm dark:border-[#87C87A]/25"
-            src={menuImage}
-          />
+        <div className="mx-auto grid w-full max-w-4xl grid-cols-1 items-center justify-items-center gap-4 px-4 md:grid-cols-2">
+          <div className="relative aspect-[3/4] w-full max-w-[420px] overflow-hidden rounded-2xl border border-[#87C87A]/40 shadow-sm dark:border-[#87C87A]/25 md:col-span-2">
+            <img
+              alt="Menú semanal"
+              className="h-full w-full object-contain"
+              src={menuImage}
+            />
+
+            {menuLines.length > 0 && (
+              <ol className="pointer-events-none absolute inset-x-[23%] top-[32.5%] flex flex-col gap-[0.42rem] text-[clamp(0.82rem,1.4vw,1.05rem)] font-medium leading-[1.35] text-[#3b4a38]">
+                {menuLines.map((item, idx) => (
+                  <li key={idx} className="truncate">
+                    {item}
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
         </div>
       )}
 

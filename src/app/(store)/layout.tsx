@@ -8,7 +8,7 @@ export default async function StoreLayout({children}: {children: React.ReactNode
 
   return (
     <>
-      <Listing menuImage={store.menu} products={products} />
+      <Listing menuImage={store.menu} menuItems={store.menuItems} products={products} />
       {children}
     </>
   );

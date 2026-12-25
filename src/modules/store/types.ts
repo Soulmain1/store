@@ -7,4 +7,5 @@ export interface Store {
   whatsapp: string;
   phone: string;
   menu?: string;
+  menuItems?: string;
 }
