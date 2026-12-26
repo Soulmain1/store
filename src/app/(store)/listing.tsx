@@ -156,16 +156,16 @@ function Listing({
 
         {(Boolean(menuImage) || menuLines.length > 0) && (
           <div className="flex w-full justify-center">
-            <div className="relative flex aspect-square w-full max-w-[440px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#87C87A]/45 bg-[#F7F6F0] shadow-sm">
-              {Boolean(menuImage) && (
-                <img
-                  alt="Menú semanal"
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-                  src={menuImage}
-                />
-              )}
+            {menuLines.length > 0 ? (
+              <div className="relative flex aspect-square w-full max-w-[440px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#87C87A]/45 bg-[#F7F6F0] shadow-sm">
+                {Boolean(menuImage) && (
+                  <img
+                    alt="Menú semanal"
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                    src={menuImage}
+                  />
+                )}
 
-              {menuLines.length > 0 && (
                 <div className="relative z-10 flex w-[70%] flex-col items-center justify-center pt-5 pb-12">
                   <ul className="flex w-full flex-col divide-y divide-[#87C87A]/35 text-center">
                     {menuLines.map((item, idx) => (
@@ -178,8 +178,16 @@ function Listing({
                     ))}
                   </ul>
                 </div>
-              )}
-            </div>
+              </div>
+            ) : (
+              <div className="w-full max-w-[440px] overflow-hidden rounded-2xl border border-[#87C87A]/45 bg-[#F7F6F0] shadow-sm">
+                <img
+                  alt="Pollos Rellenos para Año Nuevo"
+                  className="h-auto w-full object-contain"
+                  src={menuImage}
+                />
+              </div>
+            )}
           </div>
         )}
       </div>
