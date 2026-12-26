@@ -154,23 +154,30 @@ function Listing({
           <Carousel slides={storeBanners} />
         </div>
 
-        {Boolean(menuImage) && (
+        {(Boolean(menuImage) || menuLines.length > 0) && (
           <div className="flex w-full justify-center">
-            <div className="relative w-full max-w-[420px] overflow-hidden rounded-2xl border border-[#87C87A]/40 bg-[#F7F6F0] shadow-sm dark:border-[#87C87A]/25">
-              <img
-                alt="Menú semanal"
-                className="h-auto w-full object-contain"
-                src={menuImage}
-              />
+            <div className="relative flex aspect-square w-full max-w-[440px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#87C87A]/45 bg-[#F7F6F0] shadow-sm">
+              {Boolean(menuImage) && (
+                <img
+                  alt="Menú semanal"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                  src={menuImage}
+                />
+              )}
 
               {menuLines.length > 0 && (
-                <ol className="pointer-events-none absolute inset-x-[23%] top-[27.5%] flex flex-col gap-[clamp(0.28rem,1.2vw,0.55rem)] text-[clamp(0.78rem,1.25vw,1.02rem)] font-medium leading-[1.32] text-[#3b4a38]">
-                  {menuLines.map((item, idx) => (
-                    <li key={idx} className="truncate">
-                      {item}
-                    </li>
-                  ))}
-                </ol>
+                <div className="relative z-10 flex w-[70%] flex-col items-center justify-center pt-5 pb-12">
+                  <ul className="flex w-full flex-col divide-y divide-[#87C87A]/35 text-center">
+                    {menuLines.map((item, idx) => (
+                      <li
+                        key={idx}
+                        className="py-2 text-[clamp(0.82rem,1.3vw,1rem)] font-medium leading-tight text-[#2f3d2c]"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
             </div>
           </div>
